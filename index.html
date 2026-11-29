@@ -328,6 +328,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .login-wrap:after{content:"";position:absolute;width:340px;height:340px;right:-70px;top:-90px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.28) 0 42px,transparent 43px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.18) 0 26px,transparent 27px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.14) 0 16px,transparent 17px);pointer-events:none;animation:bubbleFloat 9s ease-in-out infinite alternate}
 .boot-loader{min-height:100vh;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(165deg,#38bdf8 0%,#0284c7 34%,#075985 68%,#0c4a6e 100%);color:#fff;text-align:center;padding:20px}
 .boot-spin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin 1s linear infinite}
+.login-watermark{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:rgba(255,255,255,.45);font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;pointer-events:none;z-index:2}
 @keyframes bubbleFloat{from{transform:translateY(0)}to{transform:translateY(26px)}}
 .login-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;width:100%;max-width:400px;box-shadow:var(--shadow);position:relative;z-index:1}
 .login-card .brand-mark{width:54px;height:54px;border-radius:14px}
@@ -408,7 +409,7 @@ input[type=file]{font-size:13px}
 </head>
 <body>
 <div id="bootLoader" class="boot-loader"><div class="boot-spin"></div><b style="font-size:18px">Rapot Digital</b><span class="small" style="opacity:.85">Memuat aplikasi…</span></div>
-<!-- ============ SETUP AWAL KLUB (WHITELABEL v13.7.1) ============ -->
+<!-- ============ SETUP AWAL KLUB (WHITELABEL v13.7.2) ============ -->
 <div id="setupWrap" class="login-wrap" hidden>
   <div class="login-card" style="max-width:540px">
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
@@ -430,6 +431,7 @@ input[type=file]{font-size:13px}
     <div class="field"><label class="lbl" for="setupFonnteToken">Token Fonnte (opsional — untuk WA pengingat SPP)</label><input id="setupFonnteToken" class="input" autocomplete="off" placeholder="Kosongkan bila belum ada"></div>
     <button class="btn primary" style="width:100%;padding:12px" onclick="prosesSetupAwal()">Simpan Setup &amp; Lanjut ke Login</button>
   </div>
+  <div class="login-watermark">BadmanLabs</div>
 </div>
 
 <!-- ============ LOGIN ============ -->
@@ -445,6 +447,7 @@ input[type=file]{font-size:13px}
     <button class="btn primary" style="width:100%;padding:12px" onclick="prosesAuthentikasi()">Masuk</button>
     <p class="small muted" style="margin-top:14px;text-align:center">Lupa password? Minta reset ke pelatih.</p>
   </div>
+  <div class="login-watermark">BadmanLabs</div>
 </div>
 
 <!-- ============ APP ============ -->
@@ -467,7 +470,7 @@ input[type=file]{font-size:13px}
     <div class="side-foot">
       <div id="badgeAkses" class="badge-role coach">PELATIH</div>
       <div class="small muted" id="txtUserAktif">—</div>
-      <div class="small muted" id="txtFooterVersi">Rapot Digital v13.7.1 · Tema Kolam Renang</div>
+      <div class="small muted" id="txtFooterVersi">Rapot Digital v13.7.2 · Tema Kolam Renang</div>
       <div>
         <div class="small muted" style="margin-bottom:6px">Tema</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
@@ -1032,7 +1035,7 @@ input[type=file]{font-size:13px}
 </div>
 <script>
 /* =================================================================
-   Whitelabel v13.7.1 — wizard setup klub (29 Nov 2026)
+   Whitelabel v13.7.2 — wizard setup klub (29 Nov 2026)
    Backend: Kode.gs (doPost). Semua data dari API.
    ================================================================= */
 "use strict";
@@ -1212,7 +1215,7 @@ function sesiHabis(){
   showAlert("Sesi Habis","Sesi Anda sudah berakhir. Silakan login kembali.");
 }
 
-/* ---------- whitelabel v13.7.1: branding + setup awal ---------- */
+/* ---------- whitelabel v13.7.2: branding + setup awal ---------- */
 var KONFIG_KLUB={namaKlub:"",namaSingkat:"",logoUrl:"",sppNominal:"",tanggalIngat:"",jamIngat:""};
 function namaHub(){ var s=(KONFIG_KLUB.namaSingkat||"").trim(); return s?s+" HUB":"Rapot Digital"; }
 function logoKlubSrc(){
@@ -1231,7 +1234,7 @@ function terapkanBranding(cfg){
   var sap=$("txtSapaan"); if(sap) sap.textContent="Selamat datang di "+namaHub();
   var hero=$("txtHeroSub"); if(hero) hero.textContent="Rapot digital "+(KONFIG_KLUB.namaKlub||"klub renang")+" — pantau progres, presensi, dan SPP atlet dalam satu tempat.";
   var dsub=$("txtDashboardSub"); if(dsub) dsub.textContent="Semua fitur utama "+namaHub()+".";
-  var foot=$("txtFooterVersi"); if(foot) foot.textContent=namaHub()+" v13.7.1 · Tema Kolam Renang";
+  var foot=$("txtFooterVersi"); if(foot) foot.textContent=namaHub()+" v13.7.2 · Tema Kolam Renang";
   var lbl=$("lblFilterStrictAcs"); if(lbl) lbl.textContent="Hanya ambil baris yang menyebut klub "+KONFIG_KLUB.namaSingkat+(KONFIG_KLUB.namaKlub?" / "+KONFIG_KLUB.namaKlub:"");
 }
 function regexKlub_(){
@@ -1889,7 +1892,7 @@ function bukaRaporAtlet(){
     h+='<div class="bar-row"><span>'+row[0]+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(row[1]||0)+'%"></div></div><b class="mono">'+(row[1]||0)+'</b></div>';
   });
   h+='<p class="small" style="margin-top:8px">Catatan pelatih: '+esc(k.catatanPelatih||"Belum ada catatan.")+'</p>';
-  h+='<div class="rapor-foot"><span>'+namaHub()+' v13.7.1 · Dicetak '+tglStr+'</span><span>Pelatih,&nbsp;&nbsp;___________________</span></div>';
+  h+='<div class="rapor-foot"><span>'+namaHub()+' v13.7.2 · Dicetak '+tglStr+'</span><span>Pelatih,&nbsp;&nbsp;___________________</span></div>';
   var sheet=$("raporSheet");
   sheet.innerHTML='<div class="rapor-actions no-print"><button class="btn primary" onclick="cetakRapor()">🖨️ Cetak / Simpan PDF</button><button class="btn" onclick="tutupRapor()">Tutup</button></div>'+h;
   sheet.hidden=false;
