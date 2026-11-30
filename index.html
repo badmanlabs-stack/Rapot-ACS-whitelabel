@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light" data-accent="kolam">
+<html lang="id" data-theme="light" data-accent="kolam" data-layout="sidebar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,6 +16,7 @@
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --radius:16px; --radius-sm:10px;
   --shadow:0 10px 30px rgba(0,0,0,.18);
+  --side-1:#052a45; --side-2:#074a6e;
   /* Ombak untuk hero & login (SVG inline, putih) */
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q15 4 30 12 T60 12 T90 12 T120 12 V24 H0 Z' fill='%23ffffff'/%3E%3C/svg%3E");
 }
@@ -55,6 +56,62 @@ html[data-accent="aqua"]{ --accent-soft:color-mix(in srgb,var(--accent) 12%,tran
 html[data-accent="ombak"]{ --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent); }
 html[data-accent="karang"]{ --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent); }
 html[data-accent="pasir"]{ --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent); }
+/* Aksen klub v13.8 — 4 tema warna (dipilih di wizard, tersimpan per klub) */
+html[data-accent="rumput"]{ --accent:#16a34a; --accent-2:#15803d; }
+html[data-theme="dark"][data-accent="rumput"]{ --accent:#4ade80; --accent-2:#16a34a; }
+html[data-accent="senja"]{ --accent:#ea580c; --accent-2:#c2410c; }
+html[data-theme="dark"][data-accent="senja"]{ --accent:#fb923c; --accent-2:#ea580c; }
+html[data-accent="ungu"]{ --accent:#7c3aed; --accent-2:#6d28d9; }
+html[data-theme="dark"][data-accent="ungu"]{ --accent:#a78bfa; --accent-2:#7c3aed; }
+html[data-accent="rumput"],html[data-accent="senja"],html[data-accent="ungu"]{ --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent); }
+/* Warna sidebar + hero mengikuti aksen (sidebar selalu gelap) */
+html[data-accent="kolam"]{ --side-1:#052a45; --side-2:#074a6e; --hero-1:#075985; --hero-2:#0ea5e9; }
+html[data-theme="dark"][data-accent="kolam"]{ --hero-1:#082f49; --hero-2:#0284c7; }
+html[data-accent="aqua"]{ --side-1:#04222e; --side-2:#155e75; --hero-1:#164e63; --hero-2:#0891b2; }
+html[data-theme="dark"][data-accent="aqua"]{ --hero-1:#083344; --hero-2:#0891b2; }
+html[data-accent="ombak"]{ --side-1:#0a1f44; --side-2:#1e3a8a; --hero-1:#1e3a8a; --hero-2:#1d4ed8; }
+html[data-theme="dark"][data-accent="ombak"]{ --hero-1:#172554; --hero-2:#1d4ed8; }
+html[data-accent="karang"]{ --side-1:#3b0713; --side-2:#881337; --hero-1:#881337; --hero-2:#e11d48; }
+html[data-theme="dark"][data-accent="karang"]{ --hero-1:#4c0519; --hero-2:#e11d48; }
+html[data-accent="pasir"]{ --side-1:#2a1602; --side-2:#78350f; --hero-1:#78350f; --hero-2:#b45309; }
+html[data-theme="dark"][data-accent="pasir"]{ --hero-1:#451a03; --hero-2:#b45309; }
+html[data-accent="rumput"]{ --side-1:#052e1b; --side-2:#14532d; --hero-1:#14532d; --hero-2:#16a34a; }
+html[data-theme="dark"][data-accent="rumput"]{ --hero-1:#052e16; --hero-2:#16a34a; }
+html[data-accent="senja"]{ --side-1:#431407; --side-2:#7c2d12; --hero-1:#7c2d12; --hero-2:#ea580c; }
+html[data-theme="dark"][data-accent="senja"]{ --hero-1:#2a0e04; --hero-2:#ea580c; }
+html[data-accent="ungu"]{ --side-1:#1e1033; --side-2:#4c1d95; --hero-1:#4c1d95; --hero-2:#7c3aed; }
+html[data-theme="dark"][data-accent="ungu"]{ --hero-1:#2e1065; --hero-2:#7c3aed; }
+
+/* ============ v13.8 — LAYOUT TOPBAR (menu atas) ============ */
+html[data-layout="topbar"] .app{flex-direction:column}
+html[data-layout="topbar"] .side{width:100%;height:auto;min-height:0;position:sticky;top:0;z-index:40;flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 16px;gap:4px;background:linear-gradient(90deg,var(--side-1) 0%,var(--side-2) 100%);border-right:0;border-bottom:1px solid var(--side-2);overflow:visible}
+html[data-layout="topbar"] .side .brand{padding:0 12px 0 0;margin:0;border-bottom:0}
+html[data-layout="topbar"] .side-cat{display:none}
+html[data-layout="topbar"] .side-link{width:auto;padding:8px 12px;white-space:nowrap}
+html[data-layout="topbar"] .side-foot{margin:0 0 0 auto;padding:0;border-top:0;flex-direction:row;align-items:center;gap:8px}
+html[data-layout="topbar"] .side-foot .tema-label,html[data-layout="topbar"] #txtUserAktif,html[data-layout="topbar"] #txtFooterVersi{display:none}
+
+/* ============ v13.8 — PEMILIH TEMA (wizard + pengaturan) ============ */
+.tema-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tema-card{border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;background:var(--surface);text-align:left;color:var(--ink);font-family:var(--font-body)}
+.tema-card:hover{border-color:var(--accent)}
+.tema-card.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tema-card b{font-size:13px;display:block}
+.tema-card span{font-size:11px;color:var(--ink-2)}
+.tema-prev{height:34px;border-radius:8px;margin-bottom:8px;display:flex;overflow:hidden;border:1px solid var(--line)}
+.tema-prev .tp-side{width:32%;background:rgba(0,0,0,.30)}
+.tema-prev .tp-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:7px 8px}
+.tema-prev .tp-main i{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.85)}
+.tema-prev .tp-main i:last-child{width:55%}
+.tema-skema{height:46px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:8px;position:relative;overflow:hidden}
+.tema-skema i{position:absolute;background:var(--accent);border-radius:2px}
+.tema-skema.side i:nth-child(1){left:0;top:0;bottom:0;width:26%}
+.tema-skema.side i:nth-child(2){left:32%;top:9px;right:8px;height:7px;background:var(--ink-3);opacity:.55}
+.tema-skema.side i:nth-child(3){left:32%;top:23px;width:36%;height:7px;background:var(--ink-3);opacity:.35}
+.tema-skema.top i:nth-child(1){left:0;top:0;right:0;height:11px}
+.tema-skema.top i:nth-child(2){left:8px;top:19px;right:8px;height:7px;background:var(--ink-3);opacity:.55}
+.tema-skema.top i:nth-child(3){left:8px;top:31px;width:42%;height:7px;background:var(--ink-3);opacity:.35}
+.layout-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* ============ DASAR ============ */
 *{box-sizing:border-box}
@@ -74,7 +131,7 @@ img{max-width:100%}
 
 /* ============ SHELL APLIKASI ============ */
 .app{display:flex;min-height:100vh}
-.side{width:236px;flex-shrink:0;background:linear-gradient(180deg,#052a45 0%,#074a6e 100%);border-right:1px solid #074a6e;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side{width:236px;flex-shrink:0;background:linear-gradient(180deg,var(--side-1) 0%,var(--side-2) 100%);border-right:1px solid var(--side-2);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:12px}
 .brand-mark{width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:0 2px 10px rgba(2,132,199,.45)}
 .brand-mark img{width:100%;height:100%;display:block;object-fit:contain}
@@ -84,10 +141,10 @@ img{max-width:100%}
 .side-link{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;color:#cfe8f3;font-size:14px;font-weight:600}
 .side-link svg{width:18px;height:18px;flex-shrink:0}
 .side-link:hover{background:rgba(255,255,255,.08);color:#fff}
-.side-link.active{background:rgba(56,189,248,.20);color:#a5e3ff}
+.side-link.active{background:color-mix(in srgb,var(--accent) 22%,transparent);color:#fff}
 .side-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:6px}
 .side-foot .muted{color:#8fbcd4}
-.side .badge-role.coach{background:rgba(56,189,248,.22);color:#a5e3ff}
+.side .badge-role.coach{background:color-mix(in srgb,var(--accent) 25%,transparent);color:#fff}
 .side .badge-role.wali{background:rgba(96,165,250,.22);color:#bfdbfe}
 .side .btn.ghost{border-color:rgba(255,255,255,.28);color:#e6f4fa}
 .side .btn.ghost:hover{border-color:rgba(255,255,255,.55)}
@@ -362,6 +419,8 @@ input[type=file]{font-size:13px}
   .bottomnav{display:grid}
   .fab{display:flex}
   .phead h1{font-size:20px}
+  html[data-layout="topbar"] .side{display:flex}
+  html[data-layout="topbar"] .topbar{display:none}
 }
 @media (max-width:460px){
   .tile-grid{grid-template-columns:repeat(2,1fr)}
@@ -409,7 +468,7 @@ input[type=file]{font-size:13px}
 </head>
 <body>
 <div id="bootLoader" class="boot-loader"><div class="boot-spin"></div><b style="font-size:18px">Rapot Digital</b><span class="small" style="opacity:.85">Memuat aplikasi…</span></div>
-<!-- ============ SETUP AWAL KLUB (WHITELABEL v13.7.2) ============ -->
+<!-- ============ SETUP AWAL KLUB (WHITELABEL v13.8) ============ -->
 <div id="setupWrap" class="login-wrap" hidden>
   <div class="login-card" style="max-width:540px">
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
@@ -429,6 +488,18 @@ input[type=file]{font-size:13px}
       <div class="field" style="flex:1"><label class="lbl" for="setupJamIngat">Jam Pengingat</label><input id="setupJamIngat" class="input" value="08:00"></div>
     </div>
     <div class="field"><label class="lbl" for="setupFonnteToken">Token Fonnte (opsional — untuk WA pengingat SPP)</label><input id="setupFonnteToken" class="input" autocomplete="off" placeholder="Kosongkan bila belum ada"></div>
+    <div class="field"><label class="lbl">Tema Klub — warna &amp; tata letak (bisa diubah lagi di Pengaturan)</label>
+      <div class="tema-grid" id="setupTemaWarna">
+        <button type="button" class="tema-card active" data-tema-warna="kolam" onclick="pilihTemaSetup('kolam',null)"><div class="tema-prev" style="background:linear-gradient(135deg,#0284c7,#0369a1)"><div class="tp-side"></div><div class="tp-main"><i></i><i></i></div></div><b>Kolam Renang</b><span>Biru segar, bawaan</span></button>
+        <button type="button" class="tema-card" data-tema-warna="rumput" onclick="pilihTemaSetup('rumput',null)"><div class="tema-prev" style="background:linear-gradient(135deg,#16a34a,#15803d)"><div class="tp-side"></div><div class="tp-main"><i></i><i></i></div></div><b>Rumput Hijau</b><span>Hijau lapangan</span></button>
+        <button type="button" class="tema-card" data-tema-warna="senja" onclick="pilihTemaSetup('senja',null)"><div class="tema-prev" style="background:linear-gradient(135deg,#ea580c,#c2410c)"><div class="tp-side"></div><div class="tp-main"><i></i><i></i></div></div><b>Senja Jingga</b><span>Oranye hangat</span></button>
+        <button type="button" class="tema-card" data-tema-warna="ungu" onclick="pilihTemaSetup('ungu',null)"><div class="tema-prev" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)"><div class="tp-side"></div><div class="tp-main"><i></i><i></i></div></div><b>Malam Elegan</b><span>Ungu gelap</span></button>
+      </div>
+      <div class="tema-grid" id="setupTemaLayout" style="margin-top:10px">
+        <button type="button" class="tema-card active" data-tema-layout="sidebar" onclick="pilihTemaSetup(null,'sidebar')"><div class="tema-skema side"><i></i><i></i><i></i></div><b>Sidebar Klasik</b><span>Menu di kiri</span></button>
+        <button type="button" class="tema-card" data-tema-layout="topbar" onclick="pilihTemaSetup(null,'topbar')"><div class="tema-skema top"><i></i><i></i><i></i></div><b>Topbar Modern</b><span>Menu di atas</span></button>
+      </div>
+    </div>
     <button class="btn primary" style="width:100%;padding:12px" onclick="prosesSetupAwal()">Simpan Setup &amp; Lanjut ke Login</button>
   </div>
   <div class="login-watermark">BadmanLabs</div>
@@ -470,16 +541,19 @@ input[type=file]{font-size:13px}
     <div class="side-foot">
       <div id="badgeAkses" class="badge-role coach">PELATIH</div>
       <div class="small muted" id="txtUserAktif">—</div>
-      <div class="small muted" id="txtFooterVersi">Rapot Digital v13.7.2 · Tema Kolam Renang</div>
-      <div>
-        <div class="small muted" style="margin-bottom:6px">Tema</div>
+      <div class="small muted" id="txtFooterVersi">Rapot Digital v13.8 · Tema Kolam Renang</div>
+      <div class="hanya-pelatih">
+        <div class="small muted tema-label" style="margin-bottom:6px">Tema Klub</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <button class="btn sm ghost" id="btnModeTema" onclick="toggleModeTema()">🌙 Gelap</button>
-          <button class="swatch" data-accent="kolam" style="background:#0284c7" title="Kolam" onclick="setAksen('kolam')"></button>
-          <button class="swatch" data-accent="aqua" style="background:#0891b2" title="Aqua" onclick="setAksen('aqua')"></button>
-          <button class="swatch" data-accent="ombak" style="background:#1d4ed8" title="Ombak" onclick="setAksen('ombak')"></button>
-          <button class="swatch" data-accent="karang" style="background:#e11d48" title="Karang" onclick="setAksen('karang')"></button>
-          <button class="swatch" data-accent="pasir" style="background:#b45309" title="Pasir" onclick="setAksen('pasir')"></button>
+          <button class="swatch" data-accent="kolam" style="background:#0284c7" title="Kolam Renang" onclick="setAksen('kolam')"></button>
+          <button class="swatch" data-accent="rumput" style="background:#16a34a" title="Rumput Hijau" onclick="setAksen('rumput')"></button>
+          <button class="swatch" data-accent="senja" style="background:#ea580c" title="Senja Jingga" onclick="setAksen('senja')"></button>
+          <button class="swatch" data-accent="ungu" style="background:#7c3aed" title="Malam Elegan" onclick="setAksen('ungu')"></button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+          <button class="btn sm ghost layout-btn" data-layout="sidebar" onclick="setLayout('sidebar')">Sidebar Klasik</button>
+          <button class="btn sm ghost layout-btn" data-layout="topbar" onclick="setLayout('topbar')">Topbar Modern</button>
         </div>
       </div>
     </div>
@@ -1035,7 +1109,7 @@ input[type=file]{font-size:13px}
 </div>
 <script>
 /* =================================================================
-   Whitelabel v13.7.2 — wizard setup klub (29 Nov 2026)
+   Whitelabel v13.8 — wizard setup klub (29 Nov 2026)
    Backend: Kode.gs (doPost). Semua data dari API.
    ================================================================= */
 "use strict";
@@ -1067,10 +1141,19 @@ function showLoading(status, teks, subTeks){ var l=$("globalLoader"); if(status)
 
 /* ---------- tema (mockup: data-theme + data-accent, localStorage) ---------- */
 var TEMA_KEY="ACS_TEMA_V13";
-function terapkanTema(){ var t={mode:"light",accent:"kolam"}; try{ var s=JSON.parse(localStorage.getItem(TEMA_KEY)||"null"); if(s){ t.mode=s.mode||"light"; t.accent=s.accent||"kolam"; } }catch(e){} document.documentElement.setAttribute("data-theme", t.mode); document.documentElement.setAttribute("data-accent", t.accent); var b=$("btnModeTema"); if(b) b.textContent=(t.mode==="dark"?"🌙 Gelap":"☀️ Terang"); document.querySelectorAll(".swatch").forEach(function(sw){ sw.classList.toggle("active", sw.getAttribute("data-accent")===t.accent); }); }
+var TEMA_WARNA_KLUB=["kolam","rumput","senja","ungu"];
+var TEMA_LAYOUT_KLUB=["sidebar","topbar"];
+var NAMA_TEMA_WARNA={kolam:"Kolam Renang",rumput:"Rumput Hijau",senja:"Senja Jingga",ungu:"Malam Elegan"};
+var NAMA_TEMA_LAYOUT={sidebar:"Sidebar Klasik",topbar:"Topbar Modern"};
+var __temaPreview=null; /* pratinjau tema di wizard (belum tersimpan) */
+function temaWarnaAktif(){ var a=KONFIG_KLUB.temaWarna||""; if(__temaPreview&&__temaPreview.warna) a=__temaPreview.warna; if(TEMA_WARNA_KLUB.indexOf(a)===-1){ try{ var s=JSON.parse(localStorage.getItem(TEMA_KEY)||"null"); if(s&&s.accent) a=s.accent; }catch(e){} } if(TEMA_WARNA_KLUB.indexOf(a)===-1) a="kolam"; return a; }
+function temaLayoutAktif(){ var l=KONFIG_KLUB.temaLayout||""; if(__temaPreview&&__temaPreview.layout) l=__temaPreview.layout; if(TEMA_LAYOUT_KLUB.indexOf(l)===-1) l="sidebar"; return l; }
+function terapkanTema(){ var mode="light"; try{ var s=JSON.parse(localStorage.getItem(TEMA_KEY)||"null"); if(s&&s.mode) mode=s.mode; }catch(e){} var accent=temaWarnaAktif(); var layout=temaLayoutAktif(); document.documentElement.setAttribute("data-theme",mode); document.documentElement.setAttribute("data-accent",accent); document.documentElement.setAttribute("data-layout",layout); var b=$("btnModeTema"); if(b) b.textContent=(mode==="dark"?"🌙 Gelap":"☀️ Terang"); document.querySelectorAll(".swatch").forEach(function(sw){ sw.classList.toggle("active",sw.getAttribute("data-accent")===accent); }); document.querySelectorAll(".layout-btn").forEach(function(lb){ lb.classList.toggle("active",lb.getAttribute("data-layout")===layout); }); var foot=$("txtFooterVersi"); if(foot) foot.textContent=namaHub()+" v13.8 · Tema "+(NAMA_TEMA_WARNA[accent]||"Kolam Renang")+" / "+(NAMA_TEMA_LAYOUT[layout]||"Sidebar Klasik"); }
 function simpanTema(mode, accent){ var cur={mode:document.documentElement.getAttribute("data-theme")||"light", accent:document.documentElement.getAttribute("data-accent")||"kolam"}; if(mode) cur.mode=mode; if(accent) cur.accent=accent; localStorage.setItem(TEMA_KEY, JSON.stringify(cur)); terapkanTema(); }
 function toggleModeTema(){ var m=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; simpanTema(m,null); }
-function setAksen(a){ simpanTema(null,a); }
+function setAksen(a){ if(TEMA_WARNA_KLUB.indexOf(a)===-1) return; KONFIG_KLUB.temaWarna=a; __temaPreview=null; terapkanTema(); simpanTemaKlubServer(); }
+function setLayout(l){ if(TEMA_LAYOUT_KLUB.indexOf(l)===-1) return; KONFIG_KLUB.temaLayout=l; __temaPreview=null; terapkanTema(); simpanTemaKlubServer(); }
+function simpanTemaKlubServer(){ var t=getToken(); if(!t){ simpanTema(null,temaWarnaAktif()); return; } panggilServer("simpanTemaKlub",[t,{temaWarna:temaWarnaAktif(),temaLayout:temaLayoutAktif()}],{pesan:"Menyimpan tema klub…",autoRetry:false,onSukses:function(res){ showLoading(false); if(!res||res.error){ showAlert("Tema Gagal Disimpan",(res&&res.error)?res.error:"Gagal menyimpan tema."); } }}); }
 
 /* ---------- state global ---------- */
 var currentUserSession=null;
@@ -1215,8 +1298,8 @@ function sesiHabis(){
   showAlert("Sesi Habis","Sesi Anda sudah berakhir. Silakan login kembali.");
 }
 
-/* ---------- whitelabel v13.7.2: branding + setup awal ---------- */
-var KONFIG_KLUB={namaKlub:"",namaSingkat:"",logoUrl:"",sppNominal:"",tanggalIngat:"",jamIngat:""};
+/* ---------- whitelabel v13.8: branding + setup awal ---------- */
+var KONFIG_KLUB={namaKlub:"",namaSingkat:"",logoUrl:"",sppNominal:"",tanggalIngat:"",jamIngat:"",temaWarna:"kolam",temaLayout:"sidebar"};
 function namaHub(){ var s=(KONFIG_KLUB.namaSingkat||"").trim(); return s?s+" HUB":"Rapot Digital"; }
 function logoKlubSrc(){
   if(KONFIG_KLUB.logoUrl) return KONFIG_KLUB.logoUrl;
@@ -1225,7 +1308,7 @@ function logoKlubSrc(){
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
 function terapkanBranding(cfg){
-  if(cfg) KONFIG_KLUB={namaKlub:cfg.namaKlub||"",namaSingkat:(cfg.namaSingkat||"").toUpperCase(),logoUrl:cfg.logoUrl||"",sppNominal:cfg.sppNominal||"",tanggalIngat:cfg.tanggalIngat||"",jamIngat:cfg.jamIngat||""};
+  if(cfg) KONFIG_KLUB={namaKlub:cfg.namaKlub||"",namaSingkat:(cfg.namaSingkat||"").toUpperCase(),logoUrl:cfg.logoUrl||"",sppNominal:cfg.sppNominal||"",tanggalIngat:cfg.tanggalIngat||"",jamIngat:cfg.jamIngat||"",temaWarna:(TEMA_WARNA_KLUB.indexOf(cfg.temaWarna)===-1?"kolam":cfg.temaWarna),temaLayout:(TEMA_LAYOUT_KLUB.indexOf(cfg.temaLayout)===-1?"sidebar":cfg.temaLayout)};
   var logo=logoKlubSrc();
   document.querySelectorAll("img.brand-img").forEach(function(i){ i.src=logo; i.alt="Logo "+(KONFIG_KLUB.namaKlub||"klub"); });
   document.querySelectorAll(".txt-nama-hub").forEach(function(el){ el.textContent=namaHub(); });
@@ -1234,8 +1317,8 @@ function terapkanBranding(cfg){
   var sap=$("txtSapaan"); if(sap) sap.textContent="Selamat datang di "+namaHub();
   var hero=$("txtHeroSub"); if(hero) hero.textContent="Rapot digital "+(KONFIG_KLUB.namaKlub||"klub renang")+" — pantau progres, presensi, dan SPP atlet dalam satu tempat.";
   var dsub=$("txtDashboardSub"); if(dsub) dsub.textContent="Semua fitur utama "+namaHub()+".";
-  var foot=$("txtFooterVersi"); if(foot) foot.textContent=namaHub()+" v13.7.2 · Tema Kolam Renang";
   var lbl=$("lblFilterStrictAcs"); if(lbl) lbl.textContent="Hanya ambil baris yang menyebut klub "+KONFIG_KLUB.namaSingkat+(KONFIG_KLUB.namaKlub?" / "+KONFIG_KLUB.namaKlub:"");
+  terapkanTema();
 }
 function regexKlub_(){
   var parts=[];
@@ -1260,6 +1343,8 @@ function bootAwal(){
   },function(){ sembunyikanBootLoader(); cekSessionLogin(); });
 }
 var __setupLogoDataUrl="";
+var __setupTema={warna:"kolam",layout:"sidebar"};
+function pilihTemaSetup(warna,layout){ if(warna&&TEMA_WARNA_KLUB.indexOf(warna)!==-1) __setupTema.warna=warna; if(layout&&TEMA_LAYOUT_KLUB.indexOf(layout)!==-1) __setupTema.layout=layout; __temaPreview={warna:__setupTema.warna,layout:__setupTema.layout}; terapkanTema(); document.querySelectorAll("#setupTemaWarna .tema-card").forEach(function(c){ c.classList.toggle("active",c.getAttribute("data-tema-warna")===__setupTema.warna); }); document.querySelectorAll("#setupTemaLayout .tema-card").forEach(function(c){ c.classList.toggle("active",c.getAttribute("data-tema-layout")===__setupTema.layout); }); }
 function pratinjauLogoSetup(input){
   var f=input.files&&input.files[0]; if(!f) return;
   if(f.size>2*1024*1024){ showAlert("Logo Terlalu Besar","Ukuran logo maksimal 2MB."); input.value=""; return; }
@@ -1269,11 +1354,12 @@ function pratinjauLogoSetup(input){
   r.readAsDataURL(f);
 }
 function prosesSetupAwal(){
-  var d={namaKlub:$("setupNamaKlub").value.trim(),namaSingkat:$("setupNamaSingkat").value.trim(),username:$("setupUsername").value.trim(),password:$("setupPassword").value,konfirmasiPassword:$("setupPassword2").value,sppNominal:$("setupSppNominal").value.trim(),tanggalIngat:$("setupTanggalIngat").value.trim(),jamIngat:$("setupJamIngat").value.trim(),fonnteToken:$("setupFonnteToken").value.trim(),logoBase64:__setupLogoDataUrl||""};
+  var d={namaKlub:$("setupNamaKlub").value.trim(),namaSingkat:$("setupNamaSingkat").value.trim(),username:$("setupUsername").value.trim(),password:$("setupPassword").value,konfirmasiPassword:$("setupPassword2").value,sppNominal:$("setupSppNominal").value.trim(),tanggalIngat:$("setupTanggalIngat").value.trim(),jamIngat:$("setupJamIngat").value.trim(),fonnteToken:$("setupFonnteToken").value.trim(),logoBase64:__setupLogoDataUrl||"",temaWarna:__setupTema.warna,temaLayout:__setupTema.layout};
   if(!d.namaKlub||!d.namaSingkat||!d.username||!d.password||!d.konfirmasiPassword||!d.sppNominal){ showAlert("Belum Lengkap","Nama klub, nama singkat, username, password, dan nominal SPP wajib diisi."); return; }
   panggilServer("simpanSetupAwal",[d],{pesan:"Menyimpan setup klub…",autoRetry:false,onSukses:function(res){
     showLoading(false);
     if(!res||res.error){ showAlert("Setup Gagal",res&&res.error?res.error:"Gagal menyimpan setup."); return; }
+    __temaPreview=null;
     if(res.pengaturan) terapkanBranding(res.pengaturan);
     $("setupWrap").hidden=true; $("loginWrap").hidden=false;
     showAlert("Setup Berhasil","Klub "+d.namaKlub+" siap dipakai. Silakan login sebagai superadmin.").then(function(){ $("loginUsername").value=d.username; $("loginPassword").focus(); });
@@ -1892,7 +1978,7 @@ function bukaRaporAtlet(){
     h+='<div class="bar-row"><span>'+row[0]+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(row[1]||0)+'%"></div></div><b class="mono">'+(row[1]||0)+'</b></div>';
   });
   h+='<p class="small" style="margin-top:8px">Catatan pelatih: '+esc(k.catatanPelatih||"Belum ada catatan.")+'</p>';
-  h+='<div class="rapor-foot"><span>'+namaHub()+' v13.7.2 · Dicetak '+tglStr+'</span><span>Pelatih,&nbsp;&nbsp;___________________</span></div>';
+  h+='<div class="rapor-foot"><span>'+namaHub()+' v13.8 · Dicetak '+tglStr+'</span><span>Pelatih,&nbsp;&nbsp;___________________</span></div>';
   var sheet=$("raporSheet");
   sheet.innerHTML='<div class="rapor-actions no-print"><button class="btn primary" onclick="cetakRapor()">🖨️ Cetak / Simpan PDF</button><button class="btn" onclick="tutupRapor()">Tutup</button></div>'+h;
   sheet.hidden=false;
