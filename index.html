@@ -1191,8 +1191,6 @@ var TEMA_KEY="ACS_TEMA_V13";
 var TEMA_WARNA_KLUB=["kolam","rumput","senja","ungu","merah","pink","emas","tosca"];
 var TEMA_LAYOUT_KLUB=["sidebar","topbar"];
 var NAMA_TEMA_WARNA={kolam:"Kolam Renang",rumput:"Rumput Hijau",senja:"Senja Jingga",ungu:"Malam Elegan",merah:"Merah Membara",pink:"Pink Ceria",emas:"Emas",tosca:"Tosca"};
-var TEMA_LAYOUT_KLUB=["sidebar","topbar"];
-var NAMA_TEMA_WARNA={kolam:"Kolam Renang",rumput:"Rumput Hijau",senja:"Senja Jingga",ungu:"Malam Elegan"};
 var NAMA_TEMA_LAYOUT={sidebar:"Sidebar Klasik",topbar:"Topbar Modern"};
 var __temaPreview=null; /* pratinjau tema di wizard (belum tersimpan) */
 function temaWarnaAktif(){ var a=KONFIG_KLUB.temaWarna||""; if(__temaPreview&&__temaPreview.warna) a=__temaPreview.warna; if(TEMA_WARNA_KLUB.indexOf(a)===-1){ try{ var s=JSON.parse(localStorage.getItem(TEMA_KEY)||"null"); if(s&&s.accent) a=s.accent; }catch(e){} } if(TEMA_WARNA_KLUB.indexOf(a)===-1) a="kolam"; return a; }
