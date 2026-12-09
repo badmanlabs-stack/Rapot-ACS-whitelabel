@@ -416,8 +416,10 @@ input[type=file]{font-size:13px}
   .side{display:none}
   .topbar{display:flex}
   .main{padding:16px 14px 96px}
-  .bottomnav{display:grid}
-  .fab{display:flex}
+  /* v13.8.6 — bottom nav + FAB hanya tampil saat sudah login (body.logged-in,
+     disetel syncAppChrome); di layar login/wizard disembunyikan supaya rapi. */
+  body.logged-in .bottomnav{display:grid}
+  body.logged-in .fab:not(.hidden){display:flex}
   .phead h1{font-size:20px}
   html[data-layout="topbar"] .side{display:flex}
   html[data-layout="topbar"] .topbar{display:none}
@@ -507,7 +509,7 @@ input[type=file]{font-size:13px}
     </div>
     <button class="btn primary" style="width:100%;padding:12px" onclick="prosesSetupAwal()">Simpan Setup &amp; Lanjut ke Login</button>
   </div>
-  <div class="login-watermark">BadmanLabs</div>
+  <div class="login-watermark">Powered by BadmanLabs</div>
 </div>
 
 <!-- ============ LOGIN ============ -->
@@ -528,7 +530,7 @@ input[type=file]{font-size:13px}
       <button class="btn" style="width:100%;padding:10px" onclick="resetDemoDariLogin()">Reset Demo ke Kondisi Awal</button>
     </div>
   </div>
-  <div class="login-watermark">BadmanLabs</div>
+  <div class="login-watermark">Powered by BadmanLabs</div>
 </div>
 
 <!-- ============ APP ============ -->
@@ -551,7 +553,7 @@ input[type=file]{font-size:13px}
     <div class="side-foot">
       <div id="badgeAkses" class="badge-role coach">PELATIH</div>
       <div class="small muted" id="txtUserAktif">—</div>
-      <div class="small muted" id="txtFooterVersi">Rapot Digital v13.8.5 · Tema Kolam Renang</div>
+      <div class="small muted" id="txtFooterVersi">Rapot Digital v13.8.6 · Tema Kolam Renang</div>
       <div class="hanya-pelatih">
         <div class="small muted tema-label" style="margin-bottom:6px">Tema Klub</div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
@@ -1170,7 +1172,7 @@ var NAMA_TEMA_LAYOUT={sidebar:"Sidebar Klasik",topbar:"Topbar Modern"};
 var __temaPreview=null; /* pratinjau tema di wizard (belum tersimpan) */
 function temaWarnaAktif(){ var a=KONFIG_KLUB.temaWarna||""; if(__temaPreview&&__temaPreview.warna) a=__temaPreview.warna; if(TEMA_WARNA_KLUB.indexOf(a)===-1){ try{ var s=JSON.parse(localStorage.getItem(TEMA_KEY)||"null"); if(s&&s.accent) a=s.accent; }catch(e){} } if(TEMA_WARNA_KLUB.indexOf(a)===-1) a="kolam"; return a; }
 function temaLayoutAktif(){ var l=KONFIG_KLUB.temaLayout||""; if(__temaPreview&&__temaPreview.layout) l=__temaPreview.layout; if(TEMA_LAYOUT_KLUB.indexOf(l)===-1) l="sidebar"; return l; }
-function terapkanTema(){ var mode="light"; try{ var s=JSON.parse(localStorage.getItem(TEMA_KEY)||"null"); if(s&&s.mode) mode=s.mode; }catch(e){} var accent=temaWarnaAktif(); var layout=temaLayoutAktif(); document.documentElement.setAttribute("data-theme",mode); document.documentElement.setAttribute("data-accent",accent); document.documentElement.setAttribute("data-layout",layout); var b=$("btnModeTema"); if(b) b.textContent=(mode==="dark"?"🌙 Gelap":"☀️ Terang"); document.querySelectorAll(".swatch").forEach(function(sw){ sw.classList.toggle("active",sw.getAttribute("data-accent")===accent); }); document.querySelectorAll(".layout-btn").forEach(function(lb){ lb.classList.toggle("active",lb.getAttribute("data-layout")===layout); }); var foot=$("txtFooterVersi"); if(foot) foot.textContent=namaHub()+" v13.8.5 · Tema "+(NAMA_TEMA_WARNA[accent]||"Kolam Renang")+" / "+(NAMA_TEMA_LAYOUT[layout]||"Sidebar Klasik"); }
+function terapkanTema(){ var mode="light"; try{ var s=JSON.parse(localStorage.getItem(TEMA_KEY)||"null"); if(s&&s.mode) mode=s.mode; }catch(e){} var accent=temaWarnaAktif(); var layout=temaLayoutAktif(); document.documentElement.setAttribute("data-theme",mode); document.documentElement.setAttribute("data-accent",accent); document.documentElement.setAttribute("data-layout",layout); var b=$("btnModeTema"); if(b) b.textContent=(mode==="dark"?"🌙 Gelap":"☀️ Terang"); document.querySelectorAll(".swatch").forEach(function(sw){ sw.classList.toggle("active",sw.getAttribute("data-accent")===accent); }); document.querySelectorAll(".layout-btn").forEach(function(lb){ lb.classList.toggle("active",lb.getAttribute("data-layout")===layout); }); var foot=$("txtFooterVersi"); if(foot) foot.textContent=namaHub()+" v13.8.6 · Tema "+(NAMA_TEMA_WARNA[accent]||"Kolam Renang")+" / "+(NAMA_TEMA_LAYOUT[layout]||"Sidebar Klasik"); }
 function simpanTema(mode, accent){ var cur={mode:document.documentElement.getAttribute("data-theme")||"light", accent:document.documentElement.getAttribute("data-accent")||"kolam"}; if(mode) cur.mode=mode; if(accent) cur.accent=accent; localStorage.setItem(TEMA_KEY, JSON.stringify(cur)); terapkanTema(); }
 function toggleModeTema(){ var m=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; simpanTema(m,null); }
 function setAksen(a){ if(TEMA_WARNA_KLUB.indexOf(a)===-1) return; KONFIG_KLUB.temaWarna=a; __temaPreview=null; terapkanTema(); simpanTemaKlubServer(); }
@@ -1316,7 +1318,7 @@ function tanganiResError(res){
 }
 function sesiHabis(){
   currentUserSession=null; localStorage.removeItem("ACS_SESSION");
-  $("appWrap").hidden=true; $("loginWrap").hidden=false;
+  $("appWrap").hidden=true; $("loginWrap").hidden=false; syncAppChrome();
   showAlert("Sesi Habis","Sesi Anda sudah berakhir. Silakan login kembali.");
 }
 
@@ -1357,6 +1359,9 @@ function regexKlub_(){
   return new RegExp("("+alt+")","i");
 }
 function sembunyikanBootLoader(){ var b=$("bootLoader"); if(b) b.style.display="none"; }
+/* v13.8.6 — chrome aplikasi (bottom nav + FAB mobile) hanya tampil saat sudah
+   login. Dipanggil tiap kali visibilitas appWrap berubah. */
+function syncAppChrome(){ try{ document.body.classList.toggle("logged-in", !$("appWrap").hidden); }catch(e){} }
 function bootAwal(){
   setTimeout(function(){ var b=$("bootLoader"); if(b && b.style.display!=="none"){ sembunyikanBootLoader(); cekSessionLogin(); } },20000);
   /* v13.8.5 — demo: pastikan trigger reset jam-an terpasang (silent, tanpa token). */
@@ -1364,7 +1369,7 @@ function bootAwal(){
   panggilBackend("cekStatusSetup",[]).then(function(res){
     sembunyikanBootLoader();
     if(res && res.sudahSetup && res.pengaturan) terapkanBranding(res.pengaturan);
-    if(res && !res.sudahSetup){ $("loginWrap").hidden=true; $("appWrap").hidden=true; $("setupWrap").hidden=false; return; }
+    if(res && !res.sudahSetup){ $("loginWrap").hidden=true; $("appWrap").hidden=true; $("setupWrap").hidden=false; syncAppChrome(); return; }
     cekSessionLogin();
   },function(){ sembunyikanBootLoader(); cekSessionLogin(); });
 }
@@ -1387,7 +1392,7 @@ function prosesSetupAwal(){
     if(!res||res.error){ showAlert("Setup Gagal",res&&res.error?res.error:"Gagal menyimpan setup."); return; }
     __temaPreview=null;
     if(res.pengaturan) terapkanBranding(res.pengaturan);
-    $("setupWrap").hidden=true; $("loginWrap").hidden=false;
+    $("setupWrap").hidden=true; $("loginWrap").hidden=false; syncAppChrome();
     showAlert("Setup Berhasil","Klub "+d.namaKlub+" siap dipakai. Silakan login sebagai superadmin.").then(function(){ $("loginUsername").value=d.username; $("loginPassword").focus(); });
   }});
 }
@@ -1405,6 +1410,7 @@ function cekSessionLogin(){
       terapkanHakAksesUser(); muatAwalSistem(); muatBrandingKlub();
     }catch(e){ localStorage.removeItem("ACS_SESSION"); $("loginWrap").hidden=false; }
   } else { $("loginWrap").hidden=false; }
+  syncAppChrome();
 }
 function prosesAuthentikasi(){
   var u=$("loginUsername").value.trim(), p=$("loginPassword").value;
@@ -1413,7 +1419,7 @@ function prosesAuthentikasi(){
     showLoading(false);
     if(!res || res.error){ showAlert("Gagal Login",(res&&res.error)?res.error:"Username atau password salah."); return; }
     currentUserSession=res; localStorage.setItem("ACS_SESSION", JSON.stringify(res));
-    $("loginWrap").hidden=true; $("appWrap").hidden=false;
+    $("loginWrap").hidden=true; $("appWrap").hidden=false; syncAppChrome();
     terapkanHakAksesUser(); muatAwalSistem(); muatBrandingKlub();
     if(res.mustChangePassword){ showAlert("Ganti Password","Ini login pertama Anda. Silakan ganti password default Anda sekarang.").then(function(){ bukaSettings(); }); }
   }});
@@ -1435,7 +1441,7 @@ function prosesLogout(){
     if(!ya) return;
     currentUserSession=null; localStorage.removeItem("ACS_SESSION");
     currentLoadedProfil=null; globalMasterAtletList=[];
-    $("appWrap").hidden=true; $("loginWrap").hidden=false;
+    $("appWrap").hidden=true; $("loginWrap").hidden=false; syncAppChrome();
     $("loginPassword").value="";
   });
 }
